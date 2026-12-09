@@ -24,6 +24,10 @@ Optional:
             - vpc_endpoint_id (required)
         - public_network_configuration (optional, block):
             - ip_type (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -54,6 +58,11 @@ EOT
         ip_type = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
