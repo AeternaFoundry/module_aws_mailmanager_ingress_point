@@ -43,6 +43,10 @@ output "mailmanager_ingress_points_status" {
   description = "Map of status values across all mailmanager_ingress_points, keyed the same as var.mailmanager_ingress_points except keys with no status are omitted"
   value       = { for k, v in aws_mailmanager_ingress_point.mailmanager_ingress_points : k => v.status if v.status != null && length(v.status) > 0 }
 }
+output "mailmanager_ingress_points_status_to_update" {
+  description = "Map of status_to_update values across all mailmanager_ingress_points, keyed the same as var.mailmanager_ingress_points except keys with no status_to_update are omitted"
+  value       = { for k, v in aws_mailmanager_ingress_point.mailmanager_ingress_points : k => v.status_to_update if v.status_to_update != null && length(v.status_to_update) > 0 }
+}
 output "mailmanager_ingress_points_tags" {
   description = "Map of tags values across all mailmanager_ingress_points, keyed the same as var.mailmanager_ingress_points except keys with no tags are omitted"
   value       = { for k, v in aws_mailmanager_ingress_point.mailmanager_ingress_points : k => v.tags if v.tags != null && length(v.tags) > 0 }

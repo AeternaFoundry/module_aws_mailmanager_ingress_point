@@ -8,6 +8,7 @@ Required:
     - type
 Optional:
     - region
+    - status_to_update
     - tags
     - tls_policy
     - ingress_point_configuration (block):
@@ -36,6 +37,7 @@ EOT
     traffic_policy_id = string
     type              = string
     region            = optional(string)
+    status_to_update  = optional(string)
     tags              = optional(map(string))
     tls_policy        = optional(string)
     ingress_point_configuration = optional(list(object({

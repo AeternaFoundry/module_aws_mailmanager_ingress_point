@@ -6,6 +6,7 @@ resource "aws_mailmanager_ingress_point" "mailmanager_ingress_points" {
   traffic_policy_id = each.value.traffic_policy_id
   type              = each.value.type
   region            = each.value.region
+  status_to_update  = each.value.status_to_update
   tags              = each.value.tags
   tls_policy        = each.value.tls_policy
 
